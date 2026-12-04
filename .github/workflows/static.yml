@@ -1,0 +1,57 @@
+name: Publish bilingual Chongqing game
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify the published bilingual edition once
+        if: hashFiles('game/index.html') == ''
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures as futures, hashlib, json, pathlib, urllib.request, urllib.parse, time
+          base='https://trip-to-the-east-bilingual.junjieligo.chatgpt.site/'
+          root=pathlib.Path('game')
+          root.mkdir(exist_ok=True)
+          def fetch(name, digest):
+              for attempt in range(5):
+                  try:
+                      with urllib.request.urlopen(base+urllib.parse.quote(name),timeout=60) as response:
+                          data=response.read()
+                      if hashlib.sha256(data).hexdigest()!=digest: raise ValueError(name)
+                      return data
+                  except Exception:
+                      if attempt==4: raise
+                      time.sleep(2**attempt)
+          manifest=fetch('mirror-manifest.json','d9c3f9cb41f5484ca3c6c5038f92f9925fe81e461714b403156387f21e998504')
+          (root/'mirror-manifest.json').write_bytes(manifest)
+          def install(item):
+              name=item['path']
+              dest=root/name
+              if root.resolve() not in dest.resolve().parents: raise ValueError(name)
+              data=fetch('mirror-index.txt' if name=='index.html' else name,item['sha256'])
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(data)
+          with futures.ThreadPoolExecutor(6) as pool:
+              list(pool.map(install,json.loads(manifest)['files']))
+          PY
+          cp game/index.html game/mirror-index.txt
+          echo '[点击开始游戏 · Play the bilingual game](https://junjieligo.github.io/trip-to-the-east-bilingual/)' >> README.md
+          git add -f game README.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add the verified bilingual game, recordings and speech models'
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: game
+      - uses: actions/deploy-pages@v4
