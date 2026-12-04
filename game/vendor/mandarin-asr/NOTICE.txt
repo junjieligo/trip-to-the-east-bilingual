@@ -1,0 +1,15 @@
+Vosk Mandarin small-cn-0.22 model — Alpha Cephei, Apache License 2.0
+https://alphacephei.com/vosk/models
+The original model files are repacked into a compressed archive split for static hosting.
+
+Vosk WASM from vosk-browser 0.0.8 — Apache License 2.0
+https://www.npmjs.com/package/vosk-browser/v/0.0.8
+https://github.com/alphacep/vosk-api
+The Emscripten loader and embedded binary are extracted from the upstream browser bundle.
+Trip to The East supplies the worker and lesson feedback. See LICENSE.txt for licensing.
+
+Vosk English small-en-us-0.15 model — Alpha Cephei, Apache License 2.0
+https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+Original ZIP SHA-256 30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498
+The original model files are repacked into checksum-verified chunks for static hosting.
+Only the language selected for speaking practice is loaded into memory.

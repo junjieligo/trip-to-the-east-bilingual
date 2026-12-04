@@ -1,0 +1,131 @@
+.speaking-practice {
+  border: 1.5px solid #cbd7c3;
+  border-radius: 20px;
+  padding: 22px;
+  background: #f0f4e8;
+  color: #283f3c;
+}
+.practice-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+.practice-status time {
+  margin-left: auto;
+  color: #4b6553;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.practice-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #879e76;
+  flex: 0 0 auto;
+}
+[data-state="recording"] .practice-dot {
+  background: #b64c36;
+}
+.practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.practice-actions button {
+  min-height: 48px;
+}
+.practice-stop {
+  background: #a84935;
+}
+.practice-playback {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.practice-playback audio {
+  flex: 1 1 220px;
+  width: 100%;
+  min-width: 0;
+}
+.practice-save {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.speaking-practice [hidden] {
+  display: none !important;
+}
+.practice-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid #cad6bb;
+  border-radius: 18px;
+  background: #fbfaf1;
+}
+.practice-feedback-buddy { position: relative; width: 54px; flex: 0 0 54px; }
+.practice-feedback-buddy svg { display: block; width: 100%; }
+.practice-feedback-spark { position: absolute; right: -3px; top: -8px; color: #9c6b28; font-size: 19px; opacity: 0; }
+.practice-feedback-copy { flex: 1; min-width: 0; }
+.practice-feedback-copy strong { display: block; color: #2f503e; font-size: 17px; line-height: 1.4; }
+.practice-feedback-copy p { margin: 5px 0 0; line-height: 1.5; font-size: 14px; color: #50634e; }
+.practice-feedback-copy .practice-transcript { padding: 10px 12px; border-radius: 10px; background: #edf2e4; margin-top: 10px; }
+.practice-transcript > span:first-child { display: block; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: #50634e; }
+.practice-transcript [lang="zh"] { display: block; color: #283f3c; font-size: 19px; overflow-wrap: anywhere; }
+.practice-feedback-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.practice-feedback-actions button { min-height: 44px; margin-top: 10px; font-size: 13px; padding: 8px 14px; }
+[data-mood="celebrate"] .practice-feedback-buddy { animation: practice-cheer .75s ease-out 1; }
+[data-mood="celebrate"] .practice-feedback-spark { animation: practice-spark .9s ease-out 1; }
+[data-mood="encourage"] .practice-feedback-buddy { animation: practice-encourage .75s ease-in-out 1; }
+[data-mood="listening"] .practice-feedback-buddy { animation: practice-listen 1.1s ease-in-out 3; }
+@keyframes practice-cheer { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-9px) rotate(-7deg); } 65% { transform: translateY(-2px) rotate(5deg); } }
+@keyframes practice-spark { 20%,70% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: translateY(-7px) scale(.8); } }
+@keyframes practice-encourage { 30% { transform: rotate(-8deg); } 65% { transform: rotate(6deg); } }
+@keyframes practice-listen { 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .practice-feedback-buddy, .practice-feedback-spark { animation: none !important; }
+  [data-mood="celebrate"] .practice-feedback-spark { opacity: 1; }
+}
+@media (max-width: 520px) {
+  .speaking-practice {
+    padding: 16px;
+  }
+  .practice-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .practice-status time {
+    flex-basis: 100%;
+    margin-left: 20px;
+  }
+  .practice-feedback { padding: 12px; gap: 9px; }
+  .practice-feedback-buddy { width: 42px; flex-basis: 42px; }
+}
+
+.practice-modal .activity-scene {
+  height: 112px;
+  margin-bottom: 12px;
+}
+.practice-modal .lesson-top {
+  margin: 12px 0;
+}
+.practice-modal .speaking-practice {
+  padding: 16px;
+}
+.practice-modal .practice-status {
+  margin-bottom: 12px;
+}
+.practice-modal .speech-card {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}

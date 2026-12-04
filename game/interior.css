@@ -1,0 +1,105 @@
+.interior-scene{position:relative;width:100%;height:100%;min-height:360px;overflow:hidden;background:var(--interior-background);color:#294c42;font-family:inherit;isolation:isolate}
+.interior-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;outline:none;touch-action:none}
+.interior-hud{position:absolute;inset:0;z-index:1;pointer-events:none;transform:translateZ(0)}
+.interior-hud button{pointer-events:auto}
+.interior-canvas:focus-visible{outline:none}
+.interior-scene:has(.interior-canvas:focus-visible) .interior-key-help{color:#294c42;text-decoration:underline;text-underline-offset:3px}
+.interior-header{position:absolute;top:max(18px,env(safe-area-inset-top));left:24px;right:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;pointer-events:none}
+.interior-header h1{margin:0;font-size:clamp(22px,2.6vw,35px);letter-spacing:.09em;color:#294c42;line-height:1.25}
+.interior-header p{margin:6px 0 0;color:#536958;font-size:14px;letter-spacing:.04em;font-weight:700}
+.interior-scene button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* Pins keep their own anchor. Hover, press and touch feedback never move the hit area. */
+.interior-scene button,
+.interior-scene button:hover:not(:disabled),
+.interior-scene button:active:not(:disabled) {
+  transform: none;
+  transition: none;
+}
+.interior-scene button:hover:not(:disabled) { box-shadow: 0 0 0 2px #6f856071; }
+.interior-scene button:active:not(:disabled) { box-shadow: inset 0 2px 5px #394a3729; }
+.interior-scene button:focus-visible{outline:3px solid #3d766c;outline-offset:4px}
+.interior-scene button:disabled{cursor:default;opacity:.6}
+.interior-leave{pointer-events:auto;border:1px solid #c9d0b9;border-bottom:3px solid #a9b498;border-radius:15px;padding:11px 16px;background:#fffdf2;color:#35584b;font-weight:800;display:flex;gap:8px;align-items:center;box-shadow:0 4px 16px #35584b0d}
+.interior-leave span:first-child{font-size:22px}.interior-leave span[lang]{font-size:13px;opacity:.8}
+.interior-station-pin,.interior-exit-pin{position:absolute;border:1px solid #d6bc88;border-bottom:3px solid #b48b4e;border-radius:14px;background:#fff4ce;color:#695130;padding:9px 13px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 5px 16px #584a2620;z-index:2}
+.interior-station-pin:after{content:"";position:absolute;bottom:-9px;left:calc(50% - 6px);border:6px solid transparent;border-bottom:0;border-top:7px solid #b48b4e}
+.interior-pin-mark{display:grid;place-items:center;background:#b76c43;color:#fffdf0;width:23px;height:23px;border-radius:50%;font-size:17px}
+.interior-station-pin.is-near{background:#fff8e4;border-color:#a7b790;border-bottom-color:#758d62}.interior-station-pin.is-near .interior-pin-mark{background:#5a8065}
+.interior-exit-pin{padding:5px 10px;background:#f7faec;color:#54715c;border-color:#bfcdb5;border-bottom-width:2px;font-size:12px;box-shadow:none}
+.interior-bottom{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:22px;right:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;pointer-events:none}
+.interior-dpad{display:grid;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,43px);gap:5px;pointer-events:auto}
+.interior-dpad button{border:1px solid #bac6ad;border-bottom:3px solid #99aa90;border-radius:12px;color:#355748;background:#fffdf1;font-size:23px;font-weight:900;box-shadow:0 2px 8px #344c3814;touch-action:none;user-select:none}
+.interior-dpad button[data-walk=up]{grid-column:2;grid-row:1}.interior-dpad button[data-walk=left]{grid-column:1;grid-row:2}.interior-dpad button[data-walk=down]{grid-column:2;grid-row:2}.interior-dpad button[data-walk=right]{grid-column:3;grid-row:2}
+.interior-dpad button.is-held{background:#d9e6cd;box-shadow:inset 0 2px 5px #39533b29}
+.interior-action{pointer-events:auto;text-align:right;width:235px;max-width:min(340px,55%)}
+.interior-status{font-size:13px;color:#4f6856;margin:0 0 8px;font-weight:700;background:#f7f6e9cf;display:inline-block;padding:5px 9px;border-radius:10px}
+.interior-start{display:flex;justify-content:space-between;align-items:center;gap:25px;border:0;border-bottom:4px solid #8f4b30;border-radius:15px;background:#b76340;color:#fff9e9;padding:13px 18px;font-weight:900;font-size:15px;min-height:49px;width:100%;box-shadow:0 5px 15px #643d2620}
+.interior-start [aria-hidden]{font-size:22px}.interior-key-help{font-size:11px;color:#536958;margin:7px 0 0}
+.interior-unavailable .interior-canvas,.interior-unavailable .interior-station-pin,.interior-unavailable .interior-exit-pin,.interior-unavailable .interior-dpad,.interior-unavailable .interior-key-help{display:none}
+.interior-unavailable .interior-bottom{inset:35% 15% auto;display:block}.interior-unavailable .interior-action{max-width:none;text-align:center}
+.interior-scene.is-paused .interior-dpad{pointer-events:none;opacity:.6}
+@media(max-width:600px){.interior-header{left:16px;right:16px;top:max(14px,env(safe-area-inset-top))}.interior-header h1{font-size:25px}.interior-header p{font-size:12px}.interior-leave{padding:8px 11px;font-size:13px}.interior-leave span[lang]{display:none}.interior-bottom{left:12px;right:12px;gap:12px;bottom:max(12px,env(safe-area-inset-bottom))}.interior-dpad{grid-template-columns:repeat(3,37px);grid-template-rows:repeat(2,37px);gap:4px}.interior-dpad button{font-size:21px}.interior-action{max-width:calc(100% - 132px)}.interior-start{font-size:13px;padding:10px 12px;gap:8px}.interior-status{font-size:11px;line-height:1.35;max-width:170px}.interior-key-help{display:none}.interior-station-pin{font-size:12px;padding:7px 10px}}
+@media(max-height:500px){.interior-header{top:10px}.interior-header h1{font-size:21px}.interior-header p{font-size:11px;margin-top:2px}.interior-bottom{bottom:10px}.interior-dpad{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px)}.interior-status,.interior-key-help{display:none}.interior-start{padding:9px 14px;min-height:42px}}
+
+/* The dialogue is a single layer above the room. Its stationary paper-cut
+   border and tail never intercept a floor tap or a station control. */
+.interior-host-welcome {
+  --ink: #534637;
+  --paper: #fff5df;
+  --tail-x: 50%;
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: min(267px, calc(100% - 20px));
+  box-sizing: border-box;
+  padding: 7px 13px 8px 7px;
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 2px #ebd6ab, 2px 3px 0 #63544042;
+  background: var(--paper);
+  color: #302e28;
+  pointer-events: none;
+}
+.interior-host-welcome[hidden] { display: none; }
+.interior-host-welcome::before,
+.interior-host-welcome::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--tail-x) - 8px);
+  top: 100%;
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-top: 10px solid var(--ink);
+  border-bottom: 0;
+}
+.interior-host-welcome::after {
+  margin-top: -2px;
+  border-top-color: var(--paper);
+}
+.interior-host-welcome .indoor-host-portrait {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  background: #f1e6cb;
+  box-shadow: inset 0 0 0 1px #c2ad87;
+}
+.interior-dialogue-text { display: grid; gap: 2px; line-height: 1.25; }
+.interior-speaker-name { color: #77532c; font-size: 11px; font-weight: 800; }
+.interior-dialogue-text b { font-size: 17px; font-weight: 800; }
+.interior-dialogue-text small { color: #515447; font-size: 12px; }
+.interior-unavailable .interior-host-welcome { left: 50%; top: 31%; transform: translateX(-50%); }
+.interior-unavailable .interior-host-welcome::before,
+.interior-unavailable .interior-host-welcome::after { display: none; }
+.interior-unavailable .interior-bottom { inset: 59% 0 auto; }
+.interior-unavailable .interior-action { margin: auto; }
+@media (max-width: 600px), (max-height: 500px) {
+  .interior-host-welcome { max-width: min(224px, calc(100% - 20px)); gap: 6px; padding: 5px 10px 6px 5px; }
+  .interior-host-welcome .indoor-host-portrait { width: 38px; height: 38px; }
+  .interior-dialogue-text b { font-size: 15px; }
+}

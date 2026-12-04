@@ -1,0 +1,155 @@
+/* This class belongs only to the outdoor map on a phone. The controls sit
+   outside the canvas so a thumb never covers a destination or a neighbour. */
+.phone-navigation #explore-screen {
+  --phone-edge: 12px;
+  display: grid;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  grid-template:
+    "heading heading" auto
+    "map map" clamp(240px, 44svh, 460px)
+    "controls controls" auto
+    "guide guide" auto
+    "route route" auto
+    "quest quest" auto
+    "save save" auto / 1fr auto;
+  gap: 10px;
+  padding: 14px max(var(--phone-edge), env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(var(--phone-edge), env(safe-area-inset-left));
+}
+.phone-navigation #world-container { grid-area: map; position: relative; inset: auto; margin: 0; min-width: 0; min-height: 0; }
+.phone-navigation .chapter-heading { grid-area: heading; position: relative; inset: auto; width: fit-content; padding: 0; align-self: center; }
+.phone-navigation .chapter-heading h1 { font-size: clamp(24px, 7vw, 32px); margin: 5px 0 0; }
+.phone-navigation .chapter-heading h1 span { display: inline; margin-left: 3px; }
+.phone-navigation .location-tag { top: 12px; right: max(var(--phone-edge), env(safe-area-inset-right)); }
+.phone-navigation .guide-tip { grid-area: guide; position: relative; inset: auto; width: 100%; max-width: none; }
+.phone-navigation .guide-tip > div:not(.yu-avatar) { flex: 1; }
+.phone-navigation .route-guide { grid-area: route; position: relative; inset: auto; transform: none; justify-self: center; }
+.phone-navigation .quest-panel { grid-area: quest; position: relative; inset: auto; width: 100%; max-height: none; }
+.phone-navigation .save-indicator { grid-area: save; position: relative; inset: auto; justify-self: center; }
+
+.phone-controls {
+  grid-area: controls;
+  display: grid;
+  grid-template: "walk view" auto "help help" auto / 1fr 1fr;
+  align-items: end;
+  justify-items: center;
+  gap: 8px 4px;
+  padding: 9px 2px;
+  border: 1px solid #d7dece;
+  border-radius: 16px;
+  background: #faf9f2;
+}
+.phone-dpad, .phone-controls .world-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-auto-rows: 44px;
+  gap: 2px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.phone-dpad { grid-area: walk; }
+.phone-dpad button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #c9d5bd;
+  border-radius: 12px;
+  background: #edf1e4;
+  color: #34594d;
+  line-height: 1;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.phone-dpad button.held { color: #fffdf3; background: #486b55; border-color: #486b55; }
+.phone-dpad button:focus-visible { outline: 2px solid #b66341; outline-offset: -3px; }
+.phone-dpad .ui-icon { width: 20px; height: 20px; }
+.phone-dpad [data-phone-direction="up"] { grid-column: 2; }
+.phone-dpad [data-phone-direction="left"] { grid-column: 1; }
+.phone-dpad [data-phone-direction="down"] svg { transform: rotate(180deg); }
+.phone-controls .world-controls {
+  grid-area: view;
+  grid-template-columns: repeat(6, 21px);
+  position: static;
+  justify-self: center;
+  align-self: end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+.phone-controls .world-controls > span { display: none; }
+.phone-controls .world-controls button {
+  grid-column: span 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f0f2e9;
+  color: #536951;
+  touch-action: manipulation;
+}
+.phone-controls .world-controls .ui-icon { width: 18px; height: 18px; }
+.phone-controls .world-controls #zoom-in { grid-column: 2 / span 2; }
+.phone-controls .explore-hint {
+  grid-area: help;
+  position: static;
+  display: block;
+  margin: 0;
+  padding: 0 5px;
+  color: #53664d;
+  background: none;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+.phone-navigation #app[inert] .phone-controls,
+.phone-navigation #explore-screen[inert] .phone-controls { visibility: hidden; }
+.phone-navigation .world-labels .world-pin {
+  width: 46px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 1px;
+  flex-direction: column;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.phone-navigation .world-pin:not(.active) > span:last-child,
+.phone-navigation .world-pin.active strong { display: none; }
+.phone-navigation .world-pin.active small { display: block; margin: 0; font-size: 9px; }
+
+@media (orientation: landscape) {
+  .phone-navigation:not(.creating) .header {
+    height: 52px;
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+  .phone-navigation #explore-screen {
+    grid-template:
+      "map controls" minmax(240px, calc(100svh - 82px))
+      "heading location" auto
+      "guide guide" auto
+      "route route" auto
+      "quest quest" auto
+      "save save" auto / minmax(0, 1fr) 166px;
+    gap: 12px;
+  }
+  .phone-controls {
+    grid-template: "walk" auto "view" auto "help" auto / 1fr;
+    align-content: center;
+    gap: 6px;
+  }
+  .phone-navigation .location-tag { grid-area: location; position: relative; inset: auto; align-self: center; justify-self: end; }
+  .phone-navigation .location-tag > div:first-of-type, .phone-navigation .location-tag .location-dot { display: none; }
+  .phone-navigation .game-time-display { border-left: 0; padding-left: 0; }
+  .phone-navigation .quest-panel { display: grid; grid-template-columns: 1fr 1fr; }
+  .phone-navigation .quest-topline, .phone-navigation .quest-art { display: none; }
+}

@@ -1,0 +1,40 @@
+{
+  "bytes": 43846716,
+  "parts": [
+    {
+      "file": "cn-0.22-5846cba12476.bin",
+      "bytes": 6291456,
+      "sha256": "5846cba12476cf405845cfc29c635ca8383518e099ca25803a51ecc260fd6082"
+    },
+    {
+      "file": "cn-0.22-ca77b9c8fd66.bin",
+      "bytes": 6291456,
+      "sha256": "ca77b9c8fd664e077f1983f9f2cf8c968b5da00e4d160d5332be84269f2d922d"
+    },
+    {
+      "file": "cn-0.22-59d12eee8bff.bin",
+      "bytes": 6291456,
+      "sha256": "59d12eee8bff99dfc3d8195ca2196765603e4b31844b5a8eb43b73b4439e1970"
+    },
+    {
+      "file": "cn-0.22-39421c16ee5a.bin",
+      "bytes": 6291456,
+      "sha256": "39421c16ee5a6859a996fea3eec388d552f2480c7c1fa2b0784da2be7b0b03aa"
+    },
+    {
+      "file": "cn-0.22-81edb7bb5e9b.bin",
+      "bytes": 6291456,
+      "sha256": "81edb7bb5e9b4c2e7d7e76e4f97cb1e7db6ad96bc889aaa42ab2cf70b4513c62"
+    },
+    {
+      "file": "cn-0.22-0b7d5a52f35b.bin",
+      "bytes": 6291456,
+      "sha256": "0b7d5a52f35b5fbf74d8d21cfe2918580471f524e8c26b3794661238a48a7ecf"
+    },
+    {
+      "file": "cn-0.22-6d94d1ba4660.bin",
+      "bytes": 6097980,
+      "sha256": "6d94d1ba466073a8f44e274ff2e77e943537fe1a49accf441b7b10ca7169d828"
+    }
+  ]
+}

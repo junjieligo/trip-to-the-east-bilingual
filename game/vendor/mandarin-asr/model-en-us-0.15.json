@@ -1,0 +1,40 @@
+{
+  "bytes": 41116398,
+  "parts": [
+    {
+      "file": "en-us-0.15-6a48e787cd1f.bin",
+      "bytes": 6291456,
+      "sha256": "6a48e787cd1f4d314d88a3b1989950706d0b1f5fe7c22e61d3b108d8a7c62365"
+    },
+    {
+      "file": "en-us-0.15-82b06084e43c.bin",
+      "bytes": 6291456,
+      "sha256": "82b06084e43cb9e07ffc62aab8b8e4e213a9f441b4ac0a84c1aac6ca629ccc5a"
+    },
+    {
+      "file": "en-us-0.15-56e1394075c6.bin",
+      "bytes": 6291456,
+      "sha256": "56e1394075c6ed1336d31829e6a73891d3c22305f1f62ff653f394dfc24254f7"
+    },
+    {
+      "file": "en-us-0.15-69aac1299a84.bin",
+      "bytes": 6291456,
+      "sha256": "69aac1299a8415d2077466eafd74aaf53d89c9b032bee34bebcab5d9d311ac0c"
+    },
+    {
+      "file": "en-us-0.15-cc93889de558.bin",
+      "bytes": 6291456,
+      "sha256": "cc93889de558b9f42ee10e5230ff026e5f3e65265045e132eeeaec4bd5534155"
+    },
+    {
+      "file": "en-us-0.15-332fa41f4b98.bin",
+      "bytes": 6291456,
+      "sha256": "332fa41f4b98c0c449524ec404e564c63333e1eaf0eb69c759ab48932395efd2"
+    },
+    {
+      "file": "en-us-0.15-3eca216d8e89.bin",
+      "bytes": 3367662,
+      "sha256": "3eca216d8e89a06697e01a41a8e0b209d11f3e980f43bb1b1eade2cf8174d38c"
+    }
+  ]
+}
